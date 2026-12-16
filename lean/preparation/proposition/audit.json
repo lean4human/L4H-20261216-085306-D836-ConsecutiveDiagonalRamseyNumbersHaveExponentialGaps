@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "从 n 至少为三可知 n 减一仍至少为二。最小访问到的尺寸是二，定义域内含这一边界。",
+      "clause": "definition-en",
+      "conclusion": "自然数上的下确界从合格图阶的集合取出最小值，对应英文假设中的 least t。",
+      "definitions": "不同顶点的邻接编码红边，图补的邻接编码蓝边。任一颜色的团都由恰含 k 个顶点的同一个有限集表示。",
+      "dependencies": "印刷第 115 页的定义把两种颜色的团尺寸写为 m 和 n，取二者相等得到声明采用的最小值。",
+      "hypotheses": "英文假设定义对角 Ramsey 数。声明在全体自然数上定义该函数，目标只访问至少为二的团尺寸。",
+      "nonvacuity": "经典有限 Ramsey 定理保证每个相关尺寸有合格图阶，固定有限顶点集上的所有简单图正好覆盖全部红蓝边染色。",
+      "quantifiers": "每个团尺寸先取满足条件的最小图阶。对该图阶的每个图，都允许选择随图变化的顶点集。",
+      "scope_and_credit": "取对角特例对应第 117 页作者讨论的差值，两处使用同一个经典 Ramsey 数定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当尺寸为二时，任意两顶点之间的一条边为红或蓝，两个顶点已经足够，少于两个顶点无法形成所需团。",
+      "clause": "definition-zh",
+      "conclusion": "对角的两个颜色都要求团有 k 个顶点，sInf 选择使所有染色满足此条件的最小图阶。",
+      "definitions": "Fin n 给出图的顶点，Finset 的基数等于 k。图或补图中该顶点集成团，等价于完全图中所有团内边同色。",
+      "dependencies": "固定稿的中文假设和英文假设使用同一份图论定义。有限简单图及其补图由 Mathlib 提供。",
+      "hypotheses": "中文的整数限制让 k 至少为二。目标自然数参数的使用范围由阈值三保证。",
+      "nonvacuity": "有限 Ramsey 定理保证最小化集合非空。对任意给定的图阶，至少空边简单图提供一种被量化的染色。",
+      "quantifiers": "中文的任意染色对应图 G 上的全称量词，紧接着的存在量词让单色团的顶点集合可按染色选择。",
+      "scope_and_credit": "中文保留第 115 页经典 Ramsey 数的最小图阶、任意染色和单色团三个条件，并按第 117 页取对角。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项 n 等于 N 也受约束。若指数下界原先从较早下标开始，提高阈值至至少三即可。",
+      "clause": "eventual-quantification-en",
+      "conclusion": "量词要求每个足够大的下标逐项满足后接不等式，包含从阈值开始的整个尾段。",
+      "definitions": "底数属于实数，阈值和下标属于自然数。题面中达到三的整数和相应自然数一一对应。",
+      "dependencies": "该量词结构直接使用实数和自然数及其序，不依赖论文的线性估计或目录中的后续结果。",
+      "hypotheses": "唯一的范围条件是底数严格大于一、阈值至少为三、下标至少为阈值。这些条件保持在对应量词内。",
+      "nonvacuity": "任一合格阈值都有自身和无穷多个后继。底数大于一也保证其幂随下标增长。",
+      "quantifiers": "实数底数与自然数阈值先存在量化，之后才对所有达到阈值的自然数取全称量词，故底数和阈值统一。",
+      "scope_and_credit": "第 117 页作者以绝对差值的指数下界提出猜想。若原惯例允许正的固定前因子，可缩小底数并提高阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号符合下界含义。n 等于三时两项分别访问尺寸三和二，减法前的实数转换保留普通减法含义。",
+      "clause": "absolute-gap-inequality-en",
+      "conclusion": "Lean 把幂放在小于等于关系的左侧，等价于题面把相邻差值放在大于等于关系的左侧。",
+      "definitions": "ramsey n 和 ramsey (n - 1) 取相邻的对角团尺寸。先把自然数值转成实数，随后计算有符号差值。",
+      "dependencies": "实数比较和幂运算配合独立定义的 ramsey 就能表达目标。第 115 页的线性估计属于背景。",
+      "hypotheses": "底数严格大于一且 n 至少为三，故自然数前驱运算与题面的整数减一吻合。",
+      "nonvacuity": "左右两边由实数的自然数次幂和有限的对角 Ramsey 数给出，比较在每个允许的下标上都有定义。",
+      "quantifiers": "该不等式处于对 n 的全称量词内，所有 n 共用先选出的实数底数和整数阈值。",
+      "scope_and_credit": "比较的是第 117 页四位作者提出的相邻绝对差值。E812 的比值以 R(n) 归一化，另一个子问把增长门槛设为二次。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于 N 时不等式仍需成立。当 N 取三时，取到的最小团尺寸是二，符合中文假设。",
+      "clause": "pointwise-statement-zh",
+      "conclusion": "中文要求相邻项差值大于等于指数项，Lean 采用左右交换后的同一个弱不等式。",
+      "definitions": "自然数 n 决定幂次数，也决定两个对角 Ramsey 数的团尺寸。两项先转为实数，使差值与幂同属实数。",
+      "dependencies": "逐项声明只需要已经定义的对角 Ramsey 数和实数运算。论文给出的平均估计可由求和消去中间项。",
+      "hypotheses": "中文和 Lean 都要求 a 严格大于一，N 至少为三，且 n 达到 N。没有其他实质前提。",
+      "nonvacuity": "量词覆盖无穷多个允许的自然数。经典有限 Ramsey 性保证对每个这样的 n，两项的最小图阶均存在。",
+      "quantifiers": "中文先问是否存在底数、阈值，再要求从阈值起每个整数成立，与 Lean 的两个存在量词和全称量词顺序相同。",
+      "scope_and_credit": "中文正文单独写出每项的目标和作为背景的平均描述。后一段把 E812 的相对比值与二次绝对差值分别列出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值三来自连续两个团尺寸均至少为二。删去有限个小下标不改变对最终指数下界的判断。",
+      "clause": "original-paragraph",
+      "conclusion": "当存在统一底数和阈值时便得到原猜想的逐项下界。否证冻结命题则排除每个大于一的底数在所有充分大下标统一成立。",
+      "definitions": "第 117 页的 this difference 指 R(n) 减去 R(n−1)。图和补图编码第 115 页的两个颜色。",
+      "dependencies": "用红蓝对称性衔接定理 1 在 (n,n) 和 (n−1,n) 的两个实例。推论虽把范围符号印反，n 至少为三时仍可推出下界 4n−8。",
+      "hypotheses": "原文用通常的指数下界概念。允许正前因子的版本可选更小且大于一的底数，将前因子吸收到充分大的阈值。",
+      "nonvacuity": "第 115 页公式（1）经望远镜求和给出首段差值平均的指数增长。每个尾段逐项比较则是第 117 页另行提出的断言。",
+      "quantifiers": "原句承接以 n 为下标的相邻差值，并在讨论平均量之后提出该差值的指数下界。冻结声明将其展开为固定底数下的逐项最终下界。",
+      "scope_and_credit": "原句归于 Burr、Erdős、Faudree、Schelp 在 1989 年的论文。E812 的两问和 E165 导出的两步结果保留背景范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c64ce11fbae126ffe1be09941370688a61fa9a2f7f2f05733b9bf979ab32ed2c",
+  "repository": "lean4human/L4H-20261216-085306-D836-ConsecutiveDiagonalRamseyNumbersHaveExponentialGaps",
+  "reviewer_operation": "site-review-7CGhlO97908qU9QgJ3YU_SQr20pQfSUg07T1NVzCKZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "论文第 117 页把平均增长与逐项下界分开。前者由第 115 页公式（1）和从三到 M 的求和恒等式 Σ(R(n)−R(n−1))=R(M)−R(2) 得出，除以 M−2 仍有指数下界。逐项指数下界容许正前因子 C 时，若底数 b 大于一，可选 1<a<b，并提高阈值使 Cbⁿ≥aⁿ。反向取 C=1。因此冻结命题的证明或否证完整回答原段的猜想。印刷第 115 页推论的右端是 r(m−1,n−1)+2m+2n−8，范围印成 m,n≤2。对 n≥3，在 (n,n) 与 (n−1,n) 两处用定理 1 并交换红蓝，得到两个增量 2n−3 与 2n−5，故冻结稿的 4n−8 成立。改写成 R(n+1)−R(n) 同一下界是 4n−4，E812 页面背景的 4n−8 是较弱的陈述。E812 的相对比值问题若成立，可迭代比值并吸收固定前因子，推出冻结目标。冻结目标若成立，a^(n+1) 最终支配 n²，推出 E812 的二次绝对差值问题。E165 的 R(3,k) 下界与定理 2 在 m=n+2、回退两位时的实例合用，只给 R(n+2)−R(n) 的 Ω(n²/log n) 下界，允许两个相邻差值中的一个承担这项增长。管理引文中的原猜想归功及年份符合论文，另外两条引文的定位和范围符合原件。",
+  "source_digest": "4b484ca4439bbf8c7adc6a14687769bb90e2e69d5f8a1b4d796cc7fea9f151c8",
+  "target_id": "proposition"
+}

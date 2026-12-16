@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$, let $R(k)=R(k,k)$ be the least $t$ such that every red–blue colouring of the edges of the complete graph $K_t$ contains a monochromatic copy of $K_k$.",
+      "id": "definition-en",
+      "lean_fragment": "let ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $k\\ge 2$，定义 $R(k)=R(k,k)$ 为最小的 $t$，使得完全图 $K_t$ 的任意红蓝边染色都含有一个单色的 $K_k$。",
+      "id": "definition-zh",
+      "lean_fragment": "let ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real number $a>1$ and an integer $N\\ge 3$ such that, for every integer $n\\ge N$,",
+      "id": "eventual-quantification-en",
+      "lean_fragment": "∃ a : ℝ, 1 < a ∧ ∃ N : ℕ, 3 ≤ N ∧\n  ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R(n)-R(n-1)\\ge a^n?",
+      "id": "absolute-gap-inequality-en",
+      "lean_fragment": "a ^ n ≤ (ramsey n : ℝ) - (ramsey (n - 1) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实数 $a>1$ 和整数 $N\\ge 3$，使得对每个整数 $n\\ge N$ 都有\n$$\nR(n)-R(n-1)\\ge a^n?\n$$",
+      "id": "pointwise-statement-zh",
+      "lean_fragment": "∃ a : ℝ, 1 < a ∧ ∃ N : ℕ, 3 ≤ N ∧\n  ∀ n : ℕ, N ≤ n →\n    a ^ n ≤ (ramsey n : ℝ) - (ramsey (n - 1) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it seems almost certain that this difference has an exponential lower bound as well",
+      "id": "original-paragraph",
+      "lean_fragment": "∃ a : ℝ, 1 < a ∧ ∃ N : ℕ, 3 ≤ N ∧\n  ∀ n : ℕ, N ≤ n →\n    a ^ n ≤ (ramsey n : ℝ) - (ramsey (n - 1) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-533d9511ae13274069dad6e516fc5fbc32539774",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the diagonal Ramsey number as the least graph order forcing a clique in either colour. It expresses the conjecture with one real base greater than one and one threshold for all subsequent absolute gaps.",
+      "credit": "S. A. Burr, Paul Erdős, R. J. Faudree and R. H. Schelp posed the exponential lower bound on printed page 117 of their 1989 paper. They observed exponential growth of the average gap and gave a linear lower bound in the corollary to Theorem 1.",
+      "motivation": "The diagonal Ramsey number gives the least complete graph size that forces a monochromatic clique of a prescribed size. Increasing the required clique size by one raises that threshold. The conjecture asks how fast every sufficiently late increase must grow.",
+      "statement": "Do there exist a real number $a>1$ and an integer $N\\ge 3$ such that, for every integer $n\\ge N$,\n$$\nR(n)-R(n-1)\\ge a^n?\n$$\n\nThe authors observed that the consecutive differences grow exponentially on average. Their conjecture asks for the displayed bound at every sufficiently large index. The corollary in the paper gives a linear lower bound $R(n)-R(n-1)\\ge 4n-8$ for $n\\ge 3$.\n\nThe related Erdős Problem 812 asks whether $R(n+1)/R(n)\\ge 1+c$ for some fixed $c>0$ and all sufficiently large $n$, and whether $R(n+1)-R(n)\\gg n^2$. The first asks for a uniform relative increase. The second asks for an eventual quadratic lower bound on the absolute difference, which would follow from the conjectured exponential bound.",
+      "title": "Burr–Erdős–Faudree–Schelp conjecture on exponential gaps between consecutive diagonal Ramsey numbers"
+    },
+    "zh": {
+      "contribution": "Lean 声明把对角拉姆齐数定义为保证任一颜色出现指定大小的团所需的最小图阶，并对同一阈值后的每个绝对差值使用同一个大于一的实数底数。",
+      "credit": "伯尔、埃尔德什、福德里和谢尔普在 1989 年论文印刷第 117 页提出逐项指数下界。他们指出相邻差值的平均值呈指数增长，并在定理 1 的推论中给出线性下界。",
+      "motivation": "对角拉姆齐数给出保证某个尺寸的单色团所需的最小完全图阶数。把团的目标尺寸增加一时，最小图阶也随之上升。这个猜想问，在下标充分大时，每一次增加的幅度有多大。",
+      "statement": "是否存在实数 $a>1$ 和整数 $N\\ge 3$，使得对每个整数 $n\\ge N$ 都有\n$$\nR(n)-R(n-1)\\ge a^n?\n$$\n\n作者指出，相邻差值的平均值呈指数增长。该猜想要求上式对每个充分大的下标都成立。论文的推论给出了线性下界，即对 $n\\ge 3$ 有 $R(n)-R(n-1)\\ge 4n-8$。\n\n相关的埃尔德什问题 812 问，是否存在固定的 $c>0$，使得对所有充分大的 $n$ 都有 $R(n+1)/R(n)\\ge 1+c$，以及是否有 $R(n+1)-R(n)\\gg n^2$。第一问要求相对增幅有统一下界。第二问要求绝对差值最终有二次型下界，它将由猜想中的指数下界推出。",
+      "title": "伯尔、埃尔德什、福德里和谢尔普关于相邻对角拉姆齐数差值指数下界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-085306-D836-ConsecutiveDiagonalRamseyNumbersHaveExponentialGaps",
+  "review_scope": {
+    "boundary_cases": "阈值最小可取三，首个比较含 R(3) 和 R(2)。下标等于阈值、差值等于幂时也满足相应的非严格关系。",
+    "correspondence": {
+      "conclusion": "每个允许下标的相邻绝对差值至少达到同一底数的该次幂。Lean 先将两个最小图阶转换成实数，再相减和比较。",
+      "correspondence": "定理 1 后的一段同时给出由公式（1）得出的平均指数增长和作者对每项差值的指数下界预期。冻结声明刻画后一项的完整真假问题。",
+      "definitions": "印刷第 115 页定义双色完全图的经典 Ramsey 数。等大的目标团给出对角情形，简单图和补图分别编码红边和蓝边，有限集的基数固定团的大小。",
+      "hypotheses": "两种语言均在实数上选择底数，在至少为三的整数上选择阈值，再量化所有达到阈值的整数。该整数范围可以直接在自然数上表示。",
+      "reviewer": "site-review-7CGhlO97908qU9QgJ3YU_SQr20pQfSUg07T1NVzCKZk",
+      "scope": "管理引文分别指向第 117 页的原猜想、第 115 页的定义和线性估计，以及 E812 正文的比值和二次差值两问。学科标签为图论和 Ramsey 理论，来源为研究论文，形式为猜想。",
+      "source_statement": "1989 年论文印刷第 117 页（PDF 第 3 页），定理 1 证明后第一段。末句的 this difference 回指同段写出的两个相邻对角 Ramsey 数之差。"
+    },
+    "dependencies": "原论文提供目标和背景。Lean 声明使用 Mathlib 的有限简单图、图补、团、自然数下确界和实数运算。E812 与 E165 的结论只用于核对研究范围。",
+    "domains": "实数用于底数和差值比较。自然数用于团尺寸、图阶、阈值、下标及幂次数。输入中英文定义域的下界都由目标的阈值保证。",
+    "nonvacuity": "有限 Ramsey 定理保证每个被访问的团尺寸所对应的合格图阶集合非空。任一自然数阈值之后都有无穷多个需要比较的下标。",
+    "preparer": "site-publication-533d9511ae13274069dad6e516fc5fbc32539774",
+    "reviewer": "site-review-7CGhlO97908qU9QgJ3YU_SQr20pQfSUg07T1NVzCKZk",
+    "source_sha256": "4b484ca4439bbf8c7adc6a14687769bb90e2e69d5f8a1b4d796cc7fea9f151c8",
+    "target_digest": "e029efb29ae59a61441970c1f4024c0a0bcf842171a97073eeac844417d28fc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "Paul Erdős",
+      "R. J. Faudree",
+      "R. H. Schelp"
+    ],
+    "locator": "Printed p. 117 (PDF p. 3), paragraph immediately after the proof of Theorem 1, ending “it seems almost certain that this difference has an exponential lower bound as well”.",
+    "path": "README.md",
+    "prior_credit": "Burr, Erdős, Faudree and Schelp gave the linear gap bound in the corollary to Theorem 1. Their discussion after the proof also gives the average exponential growth observation by reference to the classical lower bound for the diagonal Ramsey numbers.",
+    "revision": "533d9511ae13274069dad6e516fc5fbc32539774",
+    "sha256": "4b484ca4439bbf8c7adc6a14687769bb90e2e69d5f8a1b4d796cc7fea9f151c8"
+  },
+  "source_digest": "4b484ca4439bbf8c7adc6a14687769bb90e2e69d5f8a1b4d796cc7fea9f151c8",
+  "sources": {
+    "README.md": {
+      "sha256": "4b484ca4439bbf8c7adc6a14687769bb90e2e69d5f8a1b4d796cc7fea9f151c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}\n∃ a : ℝ, 1 < a ∧ ∃ N : ℕ, 3 ≤ N ∧\n  ∀ n : ℕ, N ≤ n →\n    a ^ n ≤ (ramsey n : ℝ) - (ramsey (n - 1) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "e029efb29ae59a61441970c1f4024c0a0bcf842171a97073eeac844417d28fc8"
+  },
+  "target_id": "proposition"
+}
